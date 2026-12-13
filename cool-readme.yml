@@ -1,0 +1,6 @@
+show: [summary, languages, weekly, repos]
+count:
+  private: true
+  orgs: true
+look:
+  style: classic
