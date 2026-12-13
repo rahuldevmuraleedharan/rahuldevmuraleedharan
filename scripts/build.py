@@ -38,9 +38,9 @@ SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helveti
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 
 LINKS = [
-    ("linkedin", "in/rahuldevnair", "in"),
-    ("email", "say hi", "mail"),
-    ("hilltop", "3D hilltop sim", "gh"),
+    ("linkedin", "LinkedIn", "in"),
+    ("email", "Email", "mail"),
+    ("hilltop", "3D Hilltop Sim", "gh"),
 ]
 
 ICONS = {
@@ -64,34 +64,34 @@ PROJECTS = [
     {
         "slug": "hilltop",
         "repo": "3D-GIS-Hilltop-Assault-Simulation",
-        "name": "3d gis hilltop assault",
+        "name": "3D GIS Hilltop Assault",
         "desc": [
-            "3d tactical simulation in pure base matlab",
-            "over real geotiff dem with dso & gwo.",
+            "3D tactical simulation in pure base MATLAB",
+            "over real GeoTIFF DEM with DSO & GWO.",
         ],
-        "tags": ["matlab", "3d gis", "dso/gwo"],
+        "tags": ["MATLAB", "3D GIS", "DSO/GWO"],
         "meta_fallback": [],
     },
     {
         "slug": "pv-mppt",
         "repo": None,
-        "name": "pv array swarm mppt",
+        "name": "PV Array Swarm MPPT",
         "desc": [
-            "m.e. dissertation benchmarking p&o, pso, gwo,",
-            "fsso & dso across 6 shading patterns (+56.7%).",
+            "M.E. dissertation benchmarking P&O, PSO, GWO,",
+            "FSSO & DSO across 6 shading patterns (+56.7%).",
         ],
-        "tags": ["matlab", "optimization", "topsis"],
+        "tags": ["MATLAB", "Optimization", "TOPSIS"],
         "meta_fallback": [],
     },
     {
         "slug": "triac",
         "repo": None,
-        "name": "ac phase-angle control",
+        "name": "AC Phase-Angle Control",
         "desc": [
-            "single-phase triac brightness controller with",
-            "at89c52, zero-crossing, moc3021 & pcb.",
+            "Single-phase TRIAC brightness controller with",
+            "AT89C52, zero-crossing, MOC3021 & PCB.",
         ],
-        "tags": ["embedded c", "8051", "pcb"],
+        "tags": ["Embedded C", "8051", "PCB"],
         "meta_fallback": [],
     },
 ]
@@ -289,7 +289,7 @@ def ago(iso):
         return f"{d.days}d ago"
     if d.seconds >= 3600:
         return f"{d.seconds // 3600}h ago"
-    return "today"
+    return "Today"
 
 
 def short_name(name, limit=22):
@@ -298,22 +298,22 @@ def short_name(name, limit=22):
 
 def header(t, s):
     w, h = 840, 200
-    words = ["3D MATLAB sims", "swarm optimizers", "control systems", "embedded hardware"]
+    words = ["3D MATLAB Sims", "Swarm Optimizers", "Control Systems", "Embedded Hardware"]
     cycle = len(words) * 3
     pct = 100 / len(words)
     cyc = []
     for i, word in enumerate(words):
         cyc.append(
             f'<text x="2" y="160" class="word" style="animation-delay:{1.4 + i * 3}s">'
-            f'<tspan class="ghost">i build </tspan><tspan class="hl a4">{escape(word)}</tspan></text>'
+            f'<tspan class="ghost">I build </tspan><tspan class="hl a4">{escape(word)}</tspan></text>'
         )
-    top = s["langs"][0][0].lower() if s["langs"] else "matlab"
+    top = s["langs"][0][0] if s["langs"] else "MATLAB"
     rows = [
-        ("latest", short_name(s["latest"]["name"], 22)),
-        ("pushed", ago(s["latest"]["pushedAt"])),
-        ("degree", "M.E. Control & Robotics"),
-        ("top lang", top),
-        ("based in", "kerala, india"),
+        ("Latest", short_name(s["latest"]["name"], 22)),
+        ("Pushed", ago(s["latest"]["pushedAt"])),
+        ("Degree", "M.E. Control & Robotics"),
+        ("Top Lang", top),
+        ("Based In", "Kerala, India"),
     ]
     px, py, pw, ph = 500, 22, 340, 162
     panel = []
@@ -339,14 +339,14 @@ def header(t, s):
 {style(t, extra)}
 {hide}
 <g transform="translate(10,0)">
-<text x="2" y="48" class="mute r" font-size="18">hey there, i'm</text>
-<text x="0" y="118" class="fg r" font-size="72" font-weight="700" style="animation-delay:.12s">rahuldev</text>
-<text x="2" y="160" class="mute f" font-size="22" style="animation-delay:.9s">i build</text>
+<text x="2" y="48" class="mute r" font-size="18">Hey there, I'm</text>
+<text x="0" y="118" class="fg r" font-size="72" font-weight="700" style="animation-delay:.12s">Rahuldev</text>
+<text x="2" y="160" class="mute f" font-size="22" style="animation-delay:.9s">I build</text>
 {''.join(cyc)}
 </g>
 <g class="f" style="animation-delay:.4s">
 <rect class="card" x="{px + .5}" y="{py + .5}" width="{pw - 1}" height="{ph - 1}" rx="12"/>
-<text x="{px + 22}" y="{py + 29}" class="mute" font-size="12">quick specs</text>
+<text x="{px + 22}" y="{py + 29}" class="mute" font-size="12">Quick Specs</text>
 <line class="sep" x1="{px + 22}" y1="{py + 40}" x2="{px + pw - 22}" y2="{py + 40}"/>
 </g>
 {''.join(panel)}
@@ -354,7 +354,7 @@ def header(t, s):
 
 
 def pill(t, label, icon, i, count=None):
-    tw = len(label) * 7.6
+    tw = len(label) * 8.2
     cw = len(str(count)) * 7.8 + 26 if count is not None else 0
     w, h = int(tw + (38 if cw else 50) + cw), 32
     extra = f"""
@@ -423,7 +423,7 @@ def card(t, p, i, k=0):
     tags = []
     tx = 24
     for tag in p["tags"]:
-        tw = len(tag) * 7.2 + 18
+        tw = len(tag) * 7.8 + 18
         tags.append(
             f'<g class="f" style="animation-delay:{d + 0.7:.2f}s"><rect class="tag" x="{tx}" y="96" width="{tw:.0f}" height="20" rx="10"/>'
             f'<text x="{tx + 9}" y="110" class="faint" font-size="11">{escape(tag)}</text></g>'
@@ -463,11 +463,11 @@ def stats(t, s):
 {sr.css()}
 """
     items = [
-        (f"{s['contributions']:,}", "contributions"),
-        (f"{s['repos']}", "public repos"),
-        (f"{s['stars']}", "stars"),
-        (f"{s['followers']}", "followers"),
-        (f"{s['longest']}d", "longest streak"),
+        (f"{s['contributions']:,}", "Contributions"),
+        (f"{s['repos']}", "Public Repos"),
+        (f"{s['stars']}", "Stars"),
+        (f"{s['followers']}", "Followers"),
+        (f"{s['longest']}d", "Longest Streak"),
     ]
     cols = []
     cw = (w - 48) / len(items)
@@ -502,15 +502,15 @@ def stats(t, s):
             f'<g class="a{lvl}"><rect class="cell" x="{x:.1f}" y="{y}" width="{size}" height="{size}" rx="2.5"{fill} style="{loop("pop .5s cubic-bezier(.2,.7,.2,1)", delay, "wave")}"/></g>'
         )
     legend_x = w - 24 - 5 * 14 - 70
-    legend = [f'<text x="{legend_x}" y="232" class="faint f" font-size="10" style="animation-delay:2s">less</text>']
+    legend = [f'<text x="{legend_x}" y="232" class="faint f" font-size="10" style="animation-delay:2s">Less</text>']
     for i in range(5):
         legend.append(
             f'<g class="a{i}"><rect class="f" x="{legend_x + 30 + i * 14}" y="223" width="10" height="10" rx="2"{"" if i else " fill=" + chr(34) + t["cells"][0] + chr(34)} style="animation-delay:2s"/></g>'
         )
     legend.append(
-        f'<text x="{legend_x + 30 + 5 * 14 + 4}" y="232" class="faint f" font-size="10" style="animation-delay:2s">more</text>'
+        f'<text x="{legend_x + 30 + 5 * 14 + 4}" y="232" class="faint f" font-size="10" style="animation-delay:2s">More</text>'
     )
-    updated = datetime.now(timezone.utc).strftime("%b %d, %Y").lower()
+    updated = datetime.now(timezone.utc).strftime("%b %d, %Y")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 {style(t, extra)}
 <rect class="card" x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12"/>
@@ -518,7 +518,7 @@ def stats(t, s):
 <line class="sep f" x1="24" y1="102" x2="{w - 24}" y2="102" style="animation-delay:.4s"/>
 {sr.svg(-4, scale=1.25)}
 {''.join(cells)}
-<text x="24" y="232" class="faint f" font-size="10" style="animation-delay:2s">last 12 months  ·  updated {updated}</text>
+<text x="24" y="232" class="faint f" font-size="10" style="animation-delay:2s">Last 12 months  ·  Updated {updated}</text>
 {''.join(legend)}
 </svg>"""
 
@@ -547,11 +547,11 @@ def ghstats(t, s):
     rx, ry, rr = 372, 118, 46
     circ = 2 * math.pi * rr
     rows = [
-        ("commit", "commits", g["commits"]),
-        ("pr", "pull requests", g["prs"]),
-        ("issue", "issues", g["issues"]),
-        ("review", "code reviews", g["reviews"]),
-        ("repo", "contributed to", g["contributed"]),
+        ("commit", "Commits", g["commits"]),
+        ("pr", "Pull Requests", g["prs"]),
+        ("issue", "Issues", g["issues"]),
+        ("review", "Code Reviews", g["reviews"]),
+        ("repo", "Contributed To", g["contributed"]),
     ]
     extra = f"""
 @keyframes again{{0%{{opacity:1;transform:translateY(0)}}2%{{opacity:0;transform:translateY(8px)}}6%{{opacity:1;transform:translateY(0)}}100%{{opacity:1;transform:translateY(0)}}}}
@@ -592,7 +592,7 @@ def ghstats(t, s):
             f'<g class="a{shade}"><rect class="bar" x="{x:.1f}" y="{base - bh:.1f}" width="{bw - 10:.1f}" height="{bh:.1f}" rx="3" '
             f'style="{loop("up .9s cubic-bezier(.6,0,.2,1)", 0.3 + i * 0.06, "reup")}"/></g>'
             f'<text x="{x + (bw - 10) / 2:.1f}" y="{base + 18}" class="faint f" font-size="10" text-anchor="middle" style="animation-delay:1s">'
-            f'{datetime.strptime(m, "%Y-%m").strftime("%b").lower()[0]}</text>'
+            f'{datetime.strptime(m, "%Y-%m").strftime("%b")[0]}</text>'
         )
         if n == peak and n > 0:
             bars.append(
@@ -610,12 +610,12 @@ def ghstats(t, s):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 {style(t, extra)}
 <rect class="card" x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12"/>
-<text x="24" y="34" class="fg r" font-size="14" font-weight="600">github stats</text>
-<text x="286" y="34" class="faint r" font-size="11" text-anchor="end">past year</text>
-<text x="476" y="34" class="fg r" font-size="14" font-weight="600">contributions by month</text>
+<text x="24" y="34" class="fg r" font-size="14" font-weight="600">GitHub Stats</text>
+<text x="286" y="34" class="faint r" font-size="11" text-anchor="end">Past Year</text>
+<text x="476" y="34" class="fg r" font-size="14" font-weight="600">Contributions by Month</text>
 <line class="sep f" x1="306" y1="24" x2="306" y2="{h - 24}" style="animation-delay:.3s"/>
 <line class="sep f" x1="440" y1="24" x2="440" y2="{h - 24}" style="animation-delay:.3s"/>
-<text x="{rx}" y="34" class="fg r" font-size="14" font-weight="600" text-anchor="middle">rank</text>
+<text x="{rx}" y="34" class="fg r" font-size="14" font-weight="600" text-anchor="middle">Rank</text>
 <g class="s1"><circle class="track f" cx="{rx}" cy="{ry}" r="{rr}" style="animation-delay:.2s"/></g>
 <g class="s4"><circle class="arc" cx="{rx}" cy="{ry}" r="{rr}" transform="rotate(-90 {rx} {ry})" style="animation:fill 1.4s cubic-bezier(.6,0,.2,1) .4s forwards,refill {LOOP}s cubic-bezier(.4,0,.2,1) {LOOP_START + .4}s infinite"/></g>
 <text x="{rx}" y="{ry + 10}" class="fg r" font-size="28" font-weight="700" text-anchor="middle" style="animation-delay:.9s">{level}</text>
@@ -630,7 +630,7 @@ def languages(t, s):
     top = s["langs"][:5]
     rest = sum(v for _, v in s["langs"][5:])
     if rest:
-        top.append(("other", rest))
+        top.append(("Other", rest))
     total = sum(v for _, v in top) or 1
     rope = rope_scene(40, 800, 45.5, 0.85)
     extra = (
@@ -653,12 +653,12 @@ def languages(t, s):
             f'<g class="a{max(4 - i, 1)}"><rect class="seg" x="{x:.2f}" y="46" width="{max(sw - 2, 1):.2f}" height="8" rx="2" style="{loop("grow 1s cubic-bezier(.6,0,.2,1)", 0.1 + i * 0.12, "regrow")}"/></g>'
         )
         x += sw
-        label = f"{name.lower()}  {100 * v / total:.1f}%"
+        label = f"{name}  {100 * v / total:.1f}%"
         legend.append(
             f'<g class="r" style="animation-delay:{0.6 + i * 0.08:.2f}s"><g class="a{max(4 - i, 1)}"><circle cx="{lx + 5}" cy="86" r="4" style="stroke:{t["border"]}"/></g>'
             f'<text x="{lx + 16}" y="90" class="mute" font-size="12">{escape(label)}</text></g>'
         )
-        lx += len(label) * 6.6 + 40
+        lx += len(label) * 7.2 + 40
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 {style(t, extra)}
 <rect class="card" x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12"/>
@@ -1209,7 +1209,7 @@ def main():
         if p["repo"] and p["repo"] in s["repo_stars"]:
             p["meta"].append(("star", s["repo_stars"][p["repo"]]))
 
-    links = LINKS + [("star", "star me", "star", s["repo_stars"].get(LOGIN, 0))]
+    links = LINKS + [("star", "Star Me", "star", s["repo_stars"].get(LOGIN, 0))]
 
     for name, t in THEMES.items():
         (OUT / f"header-{name}.svg").write_text(tint(header(t, s)))
